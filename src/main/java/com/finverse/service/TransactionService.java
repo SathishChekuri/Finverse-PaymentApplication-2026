@@ -1,19 +1,10 @@
 package com.finverse.service;
 
-import java.math.BigDecimal;
-
-import com.finverse.entity.Transaction;
+import com.finverse.dto.TransferRequest;
+import com.finverse.dto.TransferResponse;
 
 public interface TransactionService {
 
-    Transaction addMoney();
-
-    Transaction withdraw();
-
-    Transaction transfer();
-
-    Transaction currencyConversion();
-
-    Transaction getTransactionHistory();
+    TransferResponse transfer(TransferRequest request);
 
 }

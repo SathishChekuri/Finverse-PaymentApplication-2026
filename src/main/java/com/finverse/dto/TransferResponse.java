@@ -1,7 +1,6 @@
 package com.finverse.dto;
 
 import java.math.BigDecimal;
-
 import lombok.*;
 
 @Getter
@@ -9,13 +8,13 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class TransactionResponse {
+public class TransferResponse {
 
     private String transactionReference;
 
     private BigDecimal amount;
 
-    private String transactionStatus;
+    private String status;
 
-    private String transactionType;
+    private String message;
 }
