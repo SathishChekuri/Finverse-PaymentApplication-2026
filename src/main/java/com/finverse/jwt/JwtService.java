@@ -30,9 +30,20 @@ public class JwtService {
                 .signWith(getSigningKey())
                 .compact();
     }
-    public boolean isTokenValid(String token,String email){
-    return extractEmail(token).equals(email);
-    }
+    public boolean isTokenValid(String token, String email) {
+    return extractEmail(token).equals(email)
+            && !isTokenExpired(token);
+}
+
+private boolean isTokenExpired(String token) {
+    return Jwts.parser()
+            .verifyWith(getSigningKey())
+            .build()
+            .parseSignedClaims(token)
+            .getPayload()
+            .getExpiration()
+            .before(new Date());
+}
     public String extractEmail(String token) {
     return Jwts.parser()
             .verifyWith(getSigningKey())
