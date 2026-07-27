@@ -13,11 +13,11 @@ Build **FinVerse** in **30 days** by implementing one module at a time while lea
 - [x] Day 2 - Database Design & User Entity
 - [x] Day 3 - Wallet Module
 - [x] Day 4 - Currency Management
-- [ ] Day 5 - Bank Account Module
-- [ ] Day 6 - Authentication (JWT)
-- [ ] Day 7 - User APIs
-- [ ] Day 8 - Wallet APIs
-- [ ] Day 9 - Money Transfer
+- [x] Day 5 - Bank Account Module
+- [x] Day 6 - Authentication (JWT)
+- [x] Day 7 - User APIs
+- [x] Day 8 - Wallet APIs
+- [x] Day 9 - Money Transfer
 - [ ] Day 10 - Transaction History
 - [ ] Day 11 - Add Money
 - [ ] Day 12 - Withdraw Money
@@ -205,56 +205,60 @@ Build **FinVerse** in **30 days** by implementing one module at a time while lea
 - BigDecimal
 - Composite Unique Constraints
 - Database Normalization
-## ✅ Day 4 - Bank Account Module
+## ✅ Day 4 - Currency Management
+
+### Completed Tasks
+
+- Created Currency entity
+- Created CurrencyStatus enum
+- Added currency code and currency symbol
+- Added exchange rate support
+- Added currency status
+- Added audit fields (createdAt & updatedAt)
+- Created CurrencyRepository
+- Configured default INR currency
+- Linked Currency with Wallet Balance
+
+### Concepts Learned
+
+- Currency Management
+- Exchange Rate Design
+- Entity Relationships
+- Enum Mapping
+- Financial Database Design
+- Audit Fields
+- JPA Repository
+- Data Initialization
+
+### Project Status
+
+- ✅ User Module Completed
+- ✅ Wallet Module Completed
+- ✅ Currency Module Completed
+
+## ✅ Day 5 - Bank Account Module
 
 ### Completed Tasks
 
 - Created BankAccount entity
-- Implemented One-to-Many relationship between User and BankAccount
-- Implemented Many-to-One relationship between BankAccount and User
-- Added AccountType and BankAccountStatus enums
-- Implemented Primary Bank Account support
-- Designed Add Money and Withdraw business flows
-- Added validation rules for bank account operations
-
-### Concepts Learned
-
-- One-to-Many Relationship
-- Many-to-One Relationship
-- Foreign Keys
-- Enum Mapping
-- Banking Module Design
-- Business Rule Design
-<<<<<<< HEAD
-=======
-## ✅ Day 5 - Transaction Module
-
-### Completed Tasks
-
-- Created Transaction entity
-- Created TransactionType enum
-- Created TransactionStatus enum
-- Added transaction reference field
-- Implemented sender and receiver wallet relationships
-- Implemented currency relationship
-- Added transaction type and transaction status
-- Added transaction description
+- Created AccountType enum
+- Created BankAccountStatus enum
+- Implemented User ↔ Bank Account relationship
+- Added Primary Bank Account support
+- Added account verification status
+- Added IFSC, Branch and Account Holder details
 - Added audit fields (createdAt & updatedAt)
-- Linked Wallet with sent and received transactions
-- Designed transaction lifecycle for Add Money, Withdraw, Transfer, Refund and Currency Conversion
 
 ### Concepts Learned
 
-- Transaction Entity Design
-- Many-to-One Relationship
 - One-to-Many Relationship
-- Business Identifiers
-- Transaction Lifecycle
+- Banking Module Design
+- Entity Mapping
 - Financial Database Design
-- BigDecimal for Money
 - Enum Mapping
 - Audit Fields
->>>>>>> a1f4cf351dd5bbc855153681bece5696d27059b0
+- JPA Associations
+- Repository Layer
 
 ### Project Status
 
@@ -262,27 +266,160 @@ Build **FinVerse** in **30 days** by implementing one module at a time while lea
 - ✅ Wallet Module Completed
 - ✅ Currency Module Completed
 - ✅ Bank Account Module Completed
-<<<<<<< HEAD
-# 📊 Current Status
 
-**Current Phase:** Bank Account Module
 
-**Progress:** **4 / 30 Days Completed (13%)**
+## ✅ Day 6 - Authentication (JWT)
 
-**Next:** Transaction Module
-=======
-- ✅ Transaction Module Completed
+### Completed Tasks
 
-# 📊 Current Status
+- Implemented Spring Security
+- Configured Password Encryption using BCrypt
+- Implemented Login API
+- Created LoginRequest DTO
+- Created LoginResponse DTO
+- Generated JWT Tokens
+- Configured JWT Secret & Expiration
+- Implemented JwtService
+- Implemented CustomUserDetailsService
+- Implemented JwtAuthenticationFilter
+- Configured Stateless Authentication
+- Secured Application using JWT
 
-**Current Phase:** Transaction Module
+### Concepts Learned
 
-**Progress:** **5 / 30 Days Completed (17%)**
+- Spring Security
+- JWT Authentication
+- BCrypt Password Encoding
+- Authentication Flow
+- UserDetailsService
+- Security Filter Chain
+- Stateless Sessions
+- Token Generation & Validation
 
-**Next:** Service Layer & Business Logic
+### Project Status
 
->>>>>>> a1f4cf351dd5bbc855153681bece5696d27059b0
+- ✅ User Module Completed
+- ✅ Wallet Module Completed
+- ✅ Currency Module Completed
+- ✅ Bank Account Module Completed
+- ✅ Authentication (JWT) Completed
+
+
+## ✅ Day 7 - User APIs
+
+### Completed Tasks
+
+- Implemented User Registration API
+- Implemented Login API
+- Validated Duplicate Email
+- Validated Duplicate Mobile Number
+- Encrypted User Passwords
+- Automatically Created Wallet During Registration
+- Automatically Created Default INR Wallet Balance
+- Integrated JWT Authentication with Login
+- Successfully Tested APIs using Postman
+
+### Concepts Learned
+
+- REST API Development
+- Request & Response DTOs
+- Validation
+- Password Encryption
+- Business Logic Implementation
+- Repository Layer
+- Exception Handling
+- API Testing
+
+### Project Status
+
+- ✅ User Module Completed
+- ✅ Wallet Module Completed
+- ✅ Currency Module Completed
+- ✅ Bank Account Module Completed
+- ✅ Authentication (JWT) Completed
+- ✅ User APIs Completed
 ---
+
+## ✅ Day 8 - Wallet APIs
+
+### Completed Tasks
+
+- Implemented Wallet APIs
+- Retrieved Wallet Information
+- Retrieved Wallet Balance
+- Implemented JWT Protected APIs
+- Configured Authorization Header Validation
+- Connected Wallet Module with Security
+- Successfully Tested Wallet APIs using Postman
+
+### Concepts Learned
+
+- Protected REST APIs
+- JWT Authorization
+- Wallet Management
+- Service Layer Design
+- Controller Layer
+- Repository Integration
+- API Security
+- Postman Testing
+
+### Project Status
+
+- ✅ User Module Completed
+- ✅ Wallet Module Completed
+- ✅ Currency Module Completed
+- ✅ Bank Account Module Completed
+- ✅ Authentication (JWT) Completed
+- ✅ User APIs Completed
+- ✅ Wallet APIs Completed
+---
+
+## ✅ Day 9 - Money Transfer
+
+### Completed Tasks
+
+- Designed Money Transfer API
+- Created TransferRequest DTO
+- Created TransferResponse DTO
+- Implemented TransactionController
+- Implemented TransactionService
+- Secured Transfer API using JWT Authentication
+- Validated Sender Wallet
+- Validated Receiver Wallet
+- Validated Currency
+- Successfully Tested Transfer API using Postman
+- Returned Transaction Response
+
+### Concepts Learned
+
+- Money Transfer Flow
+- JWT Protected APIs
+- Spring Security Authorization
+- REST API Design
+- DTO Pattern
+- Service Layer
+- Repository Integration
+- Financial Transaction Validation
+- API Testing
+
+### Project Status
+
+- ✅ User Module Completed
+- ✅ Wallet Module Completed
+- ✅ Currency Module Completed
+- ✅ Bank Account Module Completed
+- ✅ Authentication (JWT) Completed
+- ✅ User APIs Completed
+- ✅ Wallet APIs Completed
+- ✅ Money Transfer API Completed
+
+# 📊 Current Status
+
+**Current Phase:** Money Transfer
+
+**Progress:** **9 / 30 Days Completed (30%)**
+
+**Next:** Transaction History
 ## 👨‍💻 Developer
 
 **Sathish Chekuri**
